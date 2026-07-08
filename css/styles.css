@@ -1,0 +1,30 @@
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.text-glow {
+    text-shadow: 0 0 20px #fde000;
+}
+
+.tonal-shift-bg {
+    background: linear-gradient(
+        180deg,
+       
+        #ec8105 0%,
+        #5c200b 100%
+    );
+}
+
+#nav-mobile-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+}
+
+#nav-mobile-panel.is-open {
+    max-height: 16rem;
+}
+
+.menu-card.is-hidden {
+    display: none;
+}

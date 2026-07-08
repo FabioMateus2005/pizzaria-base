@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" type="image/png" href="img/pizza.png">
+    <title>Pizzaria de Freelancer</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-container selection:text-on-secondary-container">
+
+<!-- ==================== NAVEGAÇÃO ==================== -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-stone-950/80 backdrop-blur-md shadow-xl">
+    <div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+        <div class="text-2xl font-bold italic text-primary dark:text-orange-200 font-headline tracking-tight">
+            Pizza de Freelancer
+        </div>
+
+        <div class="hidden md:flex gap-8 items-center">
+            <a class="font-epilogue font-semibold tracking-tight text-secondary border-b-2 border-secondary pb-1 hover:scale-105 transition-transform" href="#">Cardápio</a>
+            <a class="font-epilogue font-semibold tracking-tight text-on-surface dark:text-stone-300 hover:text-secondary hover:scale-105 transition-transform" href="#">Promoções</a>
+            <a class="font-epilogue font-semibold tracking-tight text-on-surface dark:text-stone-300 hover:text-secondary hover:scale-105 transition-transform" href="#">Nosso App</a>
+        </div>
+
+        <div class="flex items-center gap-4 md:gap-6">
+            <button
+                type="button"
+                id="nav-toggle"
+                class="md:hidden material-symbols-outlined text-on-surface hover:text-secondary transition-colors p-2 rounded-lg border border-outline-variant/40"
+                aria-expanded="false"
+                aria-controls="nav-mobile-panel"
+                aria-label="Abrir menu de navegação"
+            >
+                menu
+            </button>
+            <button type="button" class="material-symbols-outlined text-on-surface hover:text-secondary transition-colors hidden sm:inline" aria-label="Ver carrinho de compras">shopping_bag</button>
+            <button type="button" class="bg-secondary-container text-on-secondary-container font-headline font-bold px-4 md:px-6 py-2 rounded-full hover:scale-105 transition-transform scale-95 duration-150 text-sm md:text-base">Pedir Agora</button>
+        </div>
+    </div>
+
+    <div
+        id="nav-mobile-panel"
+        class="md:hidden border-t border-outline-variant/20 bg-surface/95 backdrop-blur-md"
+        aria-hidden="true"
+    >
+        <div class="flex flex-col gap-4 px-8 py-4 max-w-7xl mx-auto">
+            <a class="font-epilogue font-semibold tracking-tight text-secondary py-2" href="#">Cardápio</a>
+            <a class="font-epilogue font-semibold tracking-tight text-on-surface dark:text-stone-300 py-2" href="#">Promoções</a>
+            <a class="font-epilogue font-semibold tracking-tight text-on-surface dark:text-stone-300 py-2" href="#">Nosso App</a>
+        </div>
+    </div>
+</nav>
+
+<main class="overflow-x-hidden">
+
+    <!-- ==================== HERO ==================== -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 px-6 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-from)_0%,_transparent_70%)] from-primary-container/30">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+            <div class="z-10 text-center lg:text-left">
+                <div class="inline-block px-4 py-1 mb-6 rounded-full bg-secondary-container/10 border border-secondary-container/30 text-secondary-container font-headline font-bold text-sm tracking-widest uppercase">
+                    A Obra-Prima Voltou
+                </div>
+                <h1 class="font-headline font-black text-6xl md:text-8xl leading-none mb-6 text-on-surface tracking-tighter">
+                    A LENDA <br /> <span class="text-secondary-container text-glow">CHEGOU!</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-on-surface-variant max-w-xl mb-10 leading-relaxed">
+                    Experimente a KB Ninja: uma explosão vulcânica de mozzarella derretida e temperos selecionados sobre nossa massa assada no carvão.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <button type="button" class="bg-secondary-container text-on-secondary-container font-headline font-extrabold text-xl px-10 py-5 rounded-xl hover:scale-105 transition-all shadow-2xl shadow-secondary-container/20">
+                        EU QUERO ESSA PIZZA
+                    </button>
+                    <button type="button" class="bg-surface-container-highest text-on-surface font-headline font-bold text-xl px-10 py-5 rounded-xl hover:bg-surface-bright transition-all">
+                        VER OFERTAS
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="absolute -inset-10 bg-primary-container/20 blur-3xl rounded-full"></div>
+                <div class="relative z-10 transform -rotate-6 scale-110 lg:scale-125">
+                    <img
+                        alt="Pizza premium KB Ninja"
+                        class="w-full h-auto drop-shadow-[0_35px_35px_rgba(0,0,0,0.6)]"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOfeYnRK6HcuKkW5iJRZ2B2NkA-DbR-uwd1MGcrB0OHAT-uTILe8OzDkzdAF82pXcrP8SlR5jQbq4JtsKhC4Yt15BwxwPsg1FJt89Idtb1Mu36CF_rTto2HATTpYDL1dToisbPgkCI7BhxqJYB1B7ZKXKJ79YvCtOiOuCcZeePg_LxmN5QS0OSyCDHMPTBo-xrn1xf5pbI9B06F_KoZl4amUV0uhvOGgcBb0P0y3kC58w6f1BzQKdJvNUTJLkcbZUjbYHqYeG2zKVE"
+                    />
+                    <div class="absolute -top-12 -right-4 transform rotate-12 bg-secondary-container p-4 rounded-full shadow-2xl">
+                        <span class="material-symbols-outlined text-on-secondary-container text-5xl" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== OS REIS DA PIZZA ==================== -->
+    <section class="py-24 px-6 bg-surface-container-low">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 text-center">
+                <h2 class="font-headline font-black text-5xl mb-4">OS REIS DA PIZZA</h2>
+                <p class="text-on-surface-variant text-lg">Nossa seleção real dos mais vendidos, feita para o verdadeiro conhecedor.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Frango com Pesto -->
+                <div class="group bg-surface-container rounded-xl overflow-hidden hover:bg-surface-container-high transition-colors">
+                    <div class="h-64 overflow-hidden relative">
+                        <img
+                            alt="Frango com Pesto"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9iijsHl_XvnDexGT_n5jHU7lkgH4mFG2VecYnzJQNySA6EpEVL4kwXyvrP08LgAvRb2z0fZ8npkpaYiYvIde_ZxcLhqd2zuor_fokXrRCLjKxuooFJ3RYlfPv_d0sablq5OemOsXQzGq-zesx6nAsX7p99IPIUJ10w4dIw8RAML_7k5yGhEWvtM-G7mahg5rU5_U_wMOWP1XnSzpKRif050bf96Uaw_XYFEgFb1CsrU1PPMxWXUtrYXJwhEWY6HmUWxSYwBTRN8so"
+                        />
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-headline font-bold text-2xl mb-2 text-primary">Frango com Pesto</h3>
+                        <p class="text-on-surface-variant mb-6 font-body">Pesto de manjericão fresco, frango grelhado e tomate seco.</p>
+                        <button type="button" data-add-to-cart aria-label="Adicionar Frango com Pesto ao carrinho" class="w-full py-3 rounded-full border border-outline-variant text-secondary font-bold hover:bg-secondary-container hover:text-on-secondary-container transition-all">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Trufa Dupla -->
+                <div class="group bg-surface-container-high rounded-xl overflow-hidden scale-105 shadow-2xl relative">
+                    <div class="absolute top-4 right-4 z-20 bg-tertiary text-on-tertiary font-label font-bold px-3 py-1 rounded-full text-xs">MAIS VENDIDA</div>
+                    <div class="h-64 overflow-hidden">
+                        <img
+                            alt="Trufa Dupla"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkcRCi-jXeeab_M2SZYSWdsr-915N_14LBqwyPmVMAQEhF62u-5PnTM9oQvpqDUBgpkxZxPUPDxUDllkHfwxPxjDmfFr8ga85Bs8bN6mthZZ4Zp5nVhnuol5ZKhYVFXIyyFG7UTH4UpWoE9HKEzmpyfVzaqv8UrCwDNtx6JazJse9N3AbFSdABUUUkidx0MsQ0n9AA0ePtpsvmgSp2AzOD6CZQUo7O7DR1eXXrL0uTP8coS9DWxvQs7FBFXnagp0H7hbWpigwvceYx"
+                        />
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-headline font-black text-2xl mb-2 text-secondary-container">Trufa Dupla</h3>
+                        <p class="text-on-surface-variant mb-6 font-body">Óleo de trufa negra, cogumelos silvestres e mozzarella dupla maturação.</p>
+                        <button type="button" data-add-to-cart aria-label="Adicionar Trufa Dupla ao carrinho" class="w-full py-3 rounded-full bg-secondary-container text-on-secondary-container font-bold hover:scale-105 transition-all">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Pepperoni Clássica -->
+                <div class="group bg-surface-container rounded-xl overflow-hidden hover:bg-surface-container-high transition-colors">
+                    <div class="h-64 overflow-hidden">
+                        <img
+                            alt="Pepperoni Clássica"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6PCV-THHpsBh1oFnR4EFKvnDbvn_s4Z5vPKs0kpTn-qwZ117mtqYpr-6jP78GB32_iGvA2skgDKrUXbKNHAnlRvaU1C1CL_yeUyusRctgmfypenED0J3GKuRm3KswP3lON16NEsZgUK_InhZ6H61n9I_bdulYeyJr-2GMkFhbXEBmP5NbNoFnK_2i6ot4qtdpV7p1e5KDAw-xCN0AYiTiVsPNjqBfid2xmZsl_aulZyN0qkKAtTaMyD_r82UvfdT3znOQH93gCyU7"
+                        />
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-headline font-bold text-2xl mb-2 text-primary">Pepperoni Clássica</h3>
+                        <p class="text-on-surface-variant mb-6 font-body">Camada dupla de pepperoni picante e nosso sugo vermelho exclusivo.</p>
+                        <button type="button" data-add-to-cart aria-label="Adicionar Pepperoni Clássica ao carrinho" class="w-full py-3 rounded-full border border-outline-variant text-secondary font-bold hover:bg-secondary-container hover:text-on-secondary-container transition-all">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INGREDIENTES PREMIUM ==================== -->
+    <section class="py-16 px-6 bg-surface">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-center md:justify-between items-center gap-12 border-y border-outline-variant/10 py-12">
+
+            <div class="flex flex-col items-center gap-4 group">
+                <div class="w-24 h-24 rounded-full bg-surface-container-high flex items-center justify-center group-hover:bg-primary-container transition-colors">
+                    <span class="material-symbols-outlined text-4xl text-primary">bakery_dining</span>
+                </div>
+                <span class="font-label font-bold text-on-surface tracking-wider">MASSA FRESCA</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-4 group">
+                <div class="w-24 h-24 rounded-full bg-surface-container-high flex items-center justify-center group-hover:bg-secondary-container transition-colors">
+                    <span class="material-symbols-outlined text-4xl text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">egg_alt</span>
+                </div>
+                <span class="font-label font-bold text-on-surface tracking-wider">MOZZARELLA MATURADA</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-4 group">
+                <div class="w-24 h-24 rounded-full bg-surface-container-high flex items-center justify-center group-hover:bg-primary-container transition-colors">
+                    <span class="material-symbols-outlined text-4xl text-primary">nutrition</span>
+                </div>
+                <span class="font-label font-bold text-on-surface tracking-wider">TOMATES DE PARREIRA</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-4 group">
+                <div class="w-24 h-24 rounded-full bg-surface-container-high flex items-center justify-center group-hover:bg-tertiary/20 transition-colors">
+                    <span class="material-symbols-outlined text-4xl text-tertiary">eco</span>
+                </div>
+                <span class="font-label font-bold text-on-surface tracking-wider">MANJERICÃO FRESCO</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== ROLINHOS DE PEPPERONI ==================== -->
+    <section class="py-24 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+
+            <div class="lg:w-1/2 relative">
+                <div class="absolute -inset-20 bg-secondary-container/5 blur-3xl rounded-full"></div>
+                <img
+                    alt="Rolinhos de Pepperoni"
+                    class="relative z-10 rounded-xl shadow-2xl rotate-2"
+                    loading="lazy"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVwhZtolhPUAZh6D-2XRWFWc3etGBrgFbGfoUosnE5a46QYHFmYkDDerCUwDHfMAx54QHrbpTlAfVAFvldCjxZPWKra6m_oISOWNyQMASdWmeOOhGhYkq8s6mSPqVMeLwNHSkHJnV1C-N7mCnFJ4wC8TSIB5HkUARIO306YL--5hJEkt2kDtfw1rR4oFQJusYPSy6ug9W2WZ1iQhQXA1XjTAB75TgJzAV1lOWl5PD-OjbfsuDfxHzlr0fIxIzPkj4jgzDrf5x9IoGJ"
+                />
+                <div class="absolute -bottom-6 -left-6 z-20 bg-surface-container-highest p-4 rounded-xl border border-outline-variant/20 shadow-xl flex items-center gap-4">
+                    <img
+                        class="w-12 h-12 rounded-full object-cover"
+                        alt="Pepperoni picante fatiado em close-up"
+                        loading="lazy"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3w-txRQwjl0r-m0IasAPwJ4GCQmoRFF2SmGN-fVkWCycgTw3ad8JvutFvq031rFwTynCdkgKBCOelQ83uAKg6b2sAsILe-3ZsEeFWcONRVKjnQpiEHf9-e0D96GS91B1PARSqSxEV91k8LNkOJOzO0RD2Hef0aVq89g9I5qc5KehLWWKuqF-S-h4iM15VItJCR9C5B-_8d8FkqpOvgYGZnTimWuwwAkO5cLv7iXJXKES8Z_awwPJ1F1xsvjLTxm9ia08q0sM3RfhG"
+                    />
+                    <div>
+                        <p class="font-label text-xs text-primary-container font-bold">COBERTURA PREMIUM</p>
+                        <p class="font-headline text-sm font-bold">100% Pepperoni Autêntico</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2">
+                <h2 class="font-headline font-black text-6xl mb-8 leading-tight">Hmmm... <br /><span class="text-secondary-container">Rolinhos Crocantes de Pepperoni</span></h2>
+                <p class="text-xl text-on-surface-variant mb-12 leading-relaxed">A entrada definitiva. Enrolamos nossa massa secreta com temperos em torno de mozzarella dupla maturação e fatias picantes de pepperoni, assados até ficarem dourados e crocantes.</p>
+
+                <div class="space-y-6">
+                    <div class="flex items-center gap-6">
+                        <div class="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary">vaping_rooms</span>
+                        </div>
+                        <div>
+                            <h4 class="font-headline font-bold text-lg">Temperos Secretos</h4>
+                            <p class="text-on-surface-variant text-sm">Uma mistura exclusiva de 12 ervas mediterrâneas.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <div class="w-14 h-14 rounded-full bg-secondary-container/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-on-secondary-container">oven_gen</span>
+                        </div>
+                        <div>
+                            <h4 class="font-headline font-bold text-lg">Massa Perfeita</h4>
+                            <p class="text-on-surface-variant text-sm">Fermentação lenta de 48 horas para o máximo de sabor.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <div class="w-14 h-14 rounded-full bg-tertiary/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-tertiary">workspace_premium</span>
+                        </div>
+                        <div>
+                            <h4 class="font-headline font-bold text-lg">100% Mozzarella</h4>
+                            <p class="text-on-surface-variant text-sm">Ralada na hora, nunca congelada, puro prazer de queijo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== COMBO NINJA KIDS ==================== -->
+    <section class="py-24 px-6 bg-[#004d40]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+            <div>
+                <span class="bg-[#4caf50] text-white font-headline font-black px-4 py-2 rounded-lg mb-6 inline-block tracking-widest">RADICAL!</span>
+                <h2 class="font-headline font-black text-6xl text-white mb-6">Combo Ninja <br /><span class="text-[#ffeb3b]">Power Kids</span></h2>
+                <p class="text-emerald-50 text-xl mb-10 leading-relaxed">Solte seu ninja interior! Nossas caixas de pizza em edição limitada com tema de tartarugas ninja vêm em toda refeição infantil. Colecione os quatro heróis!</p>
+                <div class="flex gap-4">
+                    <img
+                        class="w-32 h-32 rounded-xl object-cover border-4 border-[#ffeb3b]"
+                        alt="Caixa de pizza colorida com ilustrações de tartarugas ninja em estilo de quadrinho"
+                        loading="lazy"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKPh6FYPSiXdNLwDVUeu5tUgpqcyUxHNAzx5ovz3RvaXUqEkinwXQ188tVgOLeQ1sfL7cVPNFoybH_ErzJV-CCMnfCvgAgmz4pqVDRTchQ2ivvT43omfDiTC4fizlgDjaKV3a4PIYPR3Ip91p99nelPQVBBOd81LvpNVaIEFg7Qpu0rWp1DKbE6BWHjbcSuw0ksGMxoUMeCuI9J88K3T4VuvOa1E2Y1vCE_9kN5szVIYra6Hm-OjgHjeYjkn_b_99tJbUkvX0gTut9"
+                    />
+                    <img
+                        class="w-32 h-32 rounded-xl object-cover border-4 border-[#ffeb3b]"
+                        alt="Mini pizzas infantis com olhos de azeitona formando rostos sorridentes"
+                        loading="lazy"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6h5bAlMUwFJNKQ6gH90ywmEB3rnpbgV9pE3zXF1Xd04-t1l_tRj4U1kCaLHBKsTf91OGfEGx1YNdeAXLDzwpoib0cktv3Va8p4yB44QpYrjbIkTaa88Pfi8UBpHIS83NMebKuV-vh1GguC0E7pxJyqHUM74IqxoSqaKVG-cS-pqwCRZ7gTj6ckDJa6372KxG5jKlk9875IGqgt5jKScOcjVvJfBBIrHh5fKXxRZJiPkZwkS6tjx4cYBLqHn5fg-jFSgBLMm2Cdplw"
+                    />
+                </div>
+            </div>
+
+            <div class="relative group">
+                <div class="absolute -inset-4 bg-[#ffeb3b] rounded-2xl rotate-3 group-hover:rotate-0 transition-transform"></div>
+                <div class="relative bg-white p-4 rounded-xl shadow-2xl">
+                    <img
+                        alt="Combo Ninja"
+                        class="w-full h-auto rounded-lg"
+                        loading="lazy"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyr1wFdUytDANTHRgPGeVmRvGEWDUudhwEH577Hsl1I4KkXZJ26-YzopEHpTEQ86Nr0y_9Pi-gjPZt4WO8xBAXECqzlB-ecm7Qyg336AT59kLwNnIgICesfKD92UXMEuITDS0D-9f9iv9NWs8gySbM5oBvoVh3PnIltZsYOfgUNxTRg0Ckx6hlHQDbrlCPwS7mfbQBePYqsu6xJjQuZ8Zh1MmNx9zCd8GvvCLcu7uF8tOP759utsuhPuOZ0PIoqisgzN6YjyTTzP92"
+                    />
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== CARDÁPIO ==================== -->
+    <section id="our-menu" class="py-24 px-6 bg-surface-container-low">
+        <div class="max-w-7xl mx-auto">
+
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                <div>
+                    <h2 class="font-headline font-black text-5xl mb-4">NOSSO CARDÁPIO</h2>
+                    <div class="flex flex-wrap gap-4 mt-6">
+                        <button type="button" data-menu-filter="all" class="px-8 py-2 rounded-full bg-secondary-container text-on-secondary-container font-bold transition-all">Todas</button>
+                        <button type="button" data-menu-filter="veggie" class="px-8 py-2 rounded-full bg-surface-container-highest text-on-surface font-bold hover:bg-primary-container transition-all">Vegetarianas</button>
+                        <button type="button" data-menu-filter="meat" class="px-8 py-2 rounded-full bg-surface-container-highest text-on-surface font-bold hover:bg-primary-container transition-all">Carnes</button>
+                        <button type="button" data-menu-filter="sides" class="px-8 py-2 rounded-full bg-surface-container-highest text-on-surface font-bold hover:bg-primary-container transition-all">Acompanhamentos</button>
+                    </div>
+                </div>
+                <div class="w-full md:w-auto">
+                    <div class="relative">
+                        <label for="menu-search" class="sr-only">Buscar pizza</label>
+                        <input id="menu-search" class="w-full md:w-80 bg-surface-container-highest border-none rounded-full px-6 py-4 text-on-surface placeholder-on-surface-variant focus:ring-2 focus:ring-secondary-container" placeholder="Buscar pizza..." type="search" autocomplete="off" />
+                        <span class="material-symbols-outlined absolute right-6 top-4 text-on-surface-variant pointer-events-none">search</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade de cards do cardápio -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Item 1 -->
+                <div class="menu-card bg-surface-container p-4 rounded-xl hover:shadow-2xl transition-all group" data-category="veggie" data-title="Margherita Real" data-desc="mozzarella de búfala tomate heirloom manjericão fresco">
+                    <div class="overflow-hidden rounded-lg mb-4">
+                        <img
+                            alt="Margherita"
+                            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
+                            loading="lazy"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvyQu6idq7EdISFYgKJuxrdAfjlJpiH6lefkSK_RVW5l2EF4ckhpb7CAEMJdKVyo36z7FisDRXJ7XRveFp6GzWJGUkmdXwzK-wrSa9hWx3uUx2PYZRrzq0R0nnDVplhZwZWGeZwqbHSvV_YgSWzKFrisz9uQWFaETR6dRMeHt_ybpPq-BwhvtsM2emh_mnmgTwxLRzuYBtSTdnSGi5xOxEvF_Jgs36hwyC2qkNtriX3f-aPeya5XHZcT6gfHE_kaJ4V971pWwrR_Qs"
+                        />
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-headline font-bold text-xl">Margherita Real</h3>
+                        <span class="text-secondary-container font-bold">R$ 54,90</span>
+                    </div>
+                    <p class="text-sm text-on-surface-variant mb-6">Mozzarella de búfala, tomate heirloom, manjericão fresco.</p>
+                    <button type="button" class="w-full py-2 bg-primary-container/20 text-primary font-bold rounded-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">Pedir Agora</button>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="menu-card bg-surface-container p-4 rounded-xl hover:shadow-2xl transition-all group" data-category="meat" data-title="Vulcão Picante" data-desc="salame picante jalapeño flocos de pimenta mel picante">
+                    <div class="overflow-hidden rounded-lg mb-4">
+                        <img
+                            alt="Vulcão Picante"
+                            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
+                            loading="lazy"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrDwm0tSHYfrURFSTm-3UwM5DhriWOq1e5uIWczpEjDBVAGECLbc6gyvyIK3pdaFcyajGXA8pZlwe_X2OirjXMIEJzHDyPP8Hhbj43NhYoOmNa3YMdwff2ZEGO0mx5Lotxl7I-oTbUD-YfFDcoHAG-s1u8US8VAfjsmU2nXAEvQZ_NgTCkQr-1ZcXb94AWiZrh5mFPLawsjQVaIBaJ1mDhSknEUIHGlaE-y1IYn4zsGUGxObTb-dxvdTNvEEfpeWz83mlV3Czksosh"
+                        />
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-headline font-bold text-xl">Vulcão Picante</h3>
+                        <span class="text-secondary-container font-bold">R$ 67,50</span>
+                    </div>
+                    <p class="text-sm text-on-surface-variant mb-6">Salame picante, jalapeño, flocos de pimenta e mel picante.</p>
+                    <button type="button" class="w-full py-2 bg-primary-container/20 text-primary font-bold rounded-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">Pedir Agora</button>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="menu-card bg-surface-container p-4 rounded-xl hover:shadow-2xl transition-all group" data-category="veggie" data-title="Festa do Jardim" data-desc="pimentões assados espinafre baby cogumelos abobrinha">
+                    <div class="overflow-hidden rounded-lg mb-4">
+                        <img
+                            alt="Festa do Jardim"
+                            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
+                            loading="lazy"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoQTFRGmdK6p7q44XFT-1NdXJDtDjavkLlwEqtLyWTvKF8ZGIIm8nkpFW752LsBS_NQgcgsCMQyWqTQ2Cwy0dkY0-aCGa81PEZe5OBbtwt5VL0QnPQ7Qj9wGq9jHpRUefOgVwmAdTzUFpuzIv3C3861BR3JMfJqox4E8Iwm6niwNqIsaw77m-6bld8ipLvgSdJeEdQWCt2kajJ6DXfmDPi18qFns0rt2ZSi_HBOXPXni7NVxzz1owSwGFTEpgr0p0nhliCKpQQ8Eji"
+                        />
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-headline font-bold text-xl">Festa do Jardim</h3>
+                        <span class="text-secondary-container font-bold">R$ 58,90</span>
+                    </div>
+                    <p class="text-sm text-on-surface-variant mb-6">Pimentões assados, espinafre baby, cogumelos e abobrinha.</p>
+                    <button type="button" class="w-full py-2 bg-primary-container/20 text-primary font-bold rounded-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">Pedir Agora</button>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="menu-card bg-surface-container p-4 rounded-xl hover:shadow-2xl transition-all group" data-category="meat" data-title="A Carnívora" data-desc="bacon linguiça presunto farofa de carne premium">
+                    <div class="overflow-hidden rounded-lg mb-4">
+                        <img
+                            alt="A Carnívora"
+                            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
+                            loading="lazy"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKS3syf4cxwc_dXhY_WUk926MkeJ85gu-w-WDdvSYhquHEVqRjlnIHsgAD8n9bDzWr1Iv_HhXnbLjUfw6V3sTwvJTafG995gyIaiAvvBa-oglkzHphWxpDShp51lbiU-8FEcNAnIomtV-_YeheTCm9AYyw36XbX7JKu45g71kdTwaHiitBbKbjctkjKlNbDHN1N0wIN8kUIWBI_bB3VgRp0sthjIm47nSjChvMzyetRBaZ40ALm-z9se7B05c2fYjO9hqzzfFJ_bwM"
+                        />
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-headline font-bold text-xl">A Carnívora</h3>
+                        <span class="text-secondary-container font-bold">R$ 69,90</span>
+                    </div>
+                    <p class="text-sm text-on-surface-variant mb-6">Bacon, linguiça, presunto e farofa de carne premium.</p>
+                    <button type="button" class="w-full py-2 bg-primary-container/20 text-primary font-bold rounded-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">Pedir Agora</button>
+                </div>
+
+                <!-- Item 5 — Acompanhamento -->
+                <div class="menu-card bg-surface-container p-4 rounded-xl hover:shadow-2xl transition-all group" data-category="sides" data-title="Batata Frita Trufada com Parmesão" data-desc="batata crocante oleo de trufa negra parmesao maturado alecrim">
+                    <div class="overflow-hidden rounded-lg mb-4">
+                        <img
+                            alt="Batata Frita Trufada"
+                            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
+                            loading="lazy"
+                            src="https://images.unsplash.com/photo-1573080496219-bb080dd4c626?w=800&q=80"
+                        />
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-headline font-bold text-xl">Batata Frita Trufada com Parmesão</h3>
+                        <span class="text-secondary-container font-bold">R$ 24,50</span>
+                    </div>
+                    <p class="text-sm text-on-surface-variant mb-6">Batata crocante, óleo de trufa negra, parmesão maturado, alecrim.</p>
+                    <button type="button" class="w-full py-2 bg-primary-container/20 text-primary font-bold rounded-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">Pedir Agora</button>
+                </div>
+
+            </div>
+
+            <div class="mt-16 text-center">
+                <button type="button" class="bg-secondary-container text-on-secondary-container font-headline font-bold px-12 py-4 rounded-xl hover:scale-105 transition-all shadow-xl">BAIXAR CARDÁPIO COMPLETO (PDF)</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== APP MOBILE ==================== -->
+    <section class="py-24 px-6 overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-from)_0%,_transparent_50%)] from-primary-container/40">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-20">
+
+            <div class="lg:w-1/2 order-2 lg:order-1">
+                <h2 class="font-headline font-black text-6xl mb-8 leading-tight">PIZZA NO SEU <br /><span class="text-secondary-container">BOLSO</span></h2>
+                <p class="text-xl text-on-surface-variant mb-12 leading-relaxed">Baixe nosso app para ofertas exclusivas, retirada expressa em 15 minutos e o programa de fidelidade Lareira Artesanal. Sua próxima fatia está a um toque de distância.</p>
+                <div class="flex flex-wrap gap-6">
+                    <button type="button" class="bg-surface-container-highest flex items-center gap-4 px-8 py-4 rounded-xl border border-outline-variant/30 hover:bg-surface-bright transition-all">
+                        <span class="material-symbols-outlined text-4xl">phone_iphone</span>
+                        <div class="text-left">
+                            <p class="text-xs font-label">Baixar na</p>
+                            <p class="text-xl font-headline font-bold">App Store</p>
+                        </div>
+                    </button>
+                    <button type="button" class="bg-surface-container-highest flex items-center gap-4 px-8 py-4 rounded-xl border border-outline-variant/30 hover:bg-surface-bright transition-all">
+                        <span class="material-symbols-outlined text-4xl">play_arrow</span>
+                        <div class="text-left">
+                            <p class="text-xs font-label">Disponível no</p>
+                            <p class="text-xl font-headline font-bold">Google Play</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 order-1 lg:order-2 flex justify-center">
+                <div class="relative">
+                    <div class="absolute -inset-10 bg-secondary-container/20 blur-[100px] rounded-full"></div>
+                    <div class="relative z-10 w-80 h-[600px] bg-stone-900 rounded-[3rem] border-8 border-stone-800 shadow-2xl overflow-hidden p-4">
+                        <div class="w-1/3 h-6 bg-stone-800 absolute top-0 left-1/2 -translate-x-1/2 rounded-b-xl z-20"></div>
+                        <img
+                            alt="Tela do aplicativo"
+                            class="w-full h-full object-cover rounded-[2rem]"
+                            loading="lazy"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvh6zrILQEmd7q87cAByv_klgB_GMR--Fyg0FslYgmneMWH7vrre4c2FcteiSqrLiUbrFtZ96PDdeDifm8FWrMHTIq6A1xsI08iNkTQ7p-aYt0jUl0DNcmdwQrYZFWSVSk5NLmKn01wFmf69J08ClwdQfWs5XSzSYB63hPYRvRYy4auFcFZz_LiVFnp9CpuyBqyO-eAHFTZzJXuzU6V1WGGu9d6ZK52s97zhzEpgXgRBvFhsj6k4PuP6wmSxQ8QArMGsiucOmBw0fc"
+                        />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- ==================== RODAPÉ ==================== -->
+<footer class="w-full rounded-t-3xl mt-20 bg-primary-container dark:bg-stone-900">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 px-12 py-16 w-full max-w-7xl mx-auto">
+
+        <div class="flex flex-col gap-6">
+            <div class="text-xl font-black text-on-primary-container">Lareira Artesanal</div>
+            <p class="font-plus-jakarta text-sm text-on-surface-variant/70 leading-relaxed max-w-xs">Criando as melhores pizzas no forno a lenha do mundo desde 1994. Qualidade que você sente no sabor, paixão que você sente no coração.</p>
+            <div class="flex gap-4">
+                <span class="material-symbols-outlined text-secondary cursor-pointer hover:scale-110 transition-transform" aria-label="Site">public</span>
+                <span class="material-symbols-outlined text-secondary cursor-pointer hover:scale-110 transition-transform" aria-label="E-mail">alternate_email</span>
+                <span class="material-symbols-outlined text-secondary cursor-pointer hover:scale-110 transition-transform" aria-label="Localização">location_on</span>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <h4 class="font-headline font-bold text-on-surface">Explorar</h4>
+            <div class="flex flex-col gap-2 font-plus-jakarta text-sm">
+                <a class="text-on-surface-variant/70 hover:text-white transition-colors" href="#">Cardápio</a>
+                <a class="text-on-surface-variant/70 hover:text-white transition-colors" href="#">Promoções</a>
+                <a class="text-on-surface-variant/70 hover:text-white transition-colors" href="#">Vale-Presente</a>
+                <a class="text-on-surface-variant/70 hover:text-white transition-colors" href="#">Encontre uma Loja</a>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <h4 class="font-headline font-bold text-on-surface">Suporte</h4>
+            <div class="flex flex-col gap-2 font-plus-jakarta text-sm">
+                <a class="text-on-surface-variant/70 hover:text-white transition-colors" href="#">Política de Privacidade</a>
+                <a class="text-on-surface-variant/70 hover:text-white transition-colors" href="#">Termos de Uso</a>
+                <a class="text-on-surface-variant/70 hover:text-white transition-colors" href="#">Informações Nutricionais</a>
+                <a class="text-on-surface-variant/70 hover:text-white transition-colors" href="#">Fale Conosco</a>
+            </div>
+        </div>
+
+    </div>
+    <div class="w-full py-8 border-t border-white/5 text-center font-plus-jakarta text-sm text-on-surface-variant/50">
+        © 2026 Pizza Shop. A Experiência Pizza Shop.
+    </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
